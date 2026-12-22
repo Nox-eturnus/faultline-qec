@@ -1,0 +1,14 @@
+{
+  "clean": 426,
+  "clean_hash": "324edd2e7d3efe8a29b3fa3f8c2c804877d562ce15907f7928d71c92099a2dff",
+  "config": "3d0a1067483015bb3a8c13eee898bc7fc3907d1ddc25728ac6de4139ebe7a2ce",
+  "job": [
+    "cal",
+    23,
+    2
+  ],
+  "seeds": [
+    12223697954592678285,
+    5922365353340120807
+  ]
+}

@@ -1,0 +1,7 @@
+numpy==2.5.5
+scipy==1.18.1
+stim==1.16.0
+PyMatching==2.4.0
+chromobius==1.1.1
+networkx==3.7
+matplotlib==3.11.2

@@ -1,0 +1,58 @@
+{
+  "simulation": {
+    "dependence": {
+      "open": 36
+    },
+    "improved": {
+      "open": 13,
+      "support": 23
+    },
+    "internal_mae": [
+      0.011497850529100538,
+      0.000573149305555555
+    ],
+    "new20": {
+      "support": 36
+    },
+    "old20": {
+      "support": 36
+    },
+    "original": [
+      0.009173761384446978,
+      0.014067670591673187
+    ],
+    "primary": "support",
+    "refined": [
+      0.0,
+      0.0035708069282118274
+    ]
+  },
+  "willow": {
+    "improved": {
+      "support": 36
+    },
+    "internal_mae": [
+      0.09662881806657848,
+      0.0027745973875661347
+    ],
+    "new20": {
+      "support": 36
+    },
+    "old20": {
+      "contradiction": 33,
+      "support": 3
+    },
+    "order": {
+      "S2>S1": 36
+    },
+    "original": [
+      0.09190004312073212,
+      0.10137025754656123
+    ],
+    "primary": "support",
+    "refined": [
+      0.00011710622644189178,
+      0.0075104844787507
+    ]
+  }
+}

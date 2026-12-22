@@ -1,0 +1,9 @@
+calibration,basis,site,shots,positions,clean_risk,signed
+traditional_calibration,X,S1,10000,240,0.0386,0.0028429166666666668
+traditional_calibration,X,S2,10000,240,0.0386,0.2574754166666667
+traditional_calibration,Z,S1,10000,240,0.0395,0.002865
+traditional_calibration,Z,S2,10000,240,0.0395,0.24759458333333334
+reinforcement_learning,X,S1,10000,240,0.0336,0.00263625
+reinforcement_learning,X,S2,10000,240,0.0336,0.2591875
+reinforcement_learning,Z,S1,10000,240,0.0323,0.0023025
+reinforcement_learning,Z,S2,10000,240,0.0323,0.25137875

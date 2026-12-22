@@ -1,0 +1,61 @@
+basis,m,ppm,S2_ppm,admissible_d,qubits_min,qubits_max,delta_vs_5ppm_min,delta_vs_5ppm_max,predicted_minus_observed_min,predicted_minus_observed_max,grid_choice_decision,interior_optimum_decision
+X,1,500,5,5,49,49,0,0,0,0,supported,supported
+X,1,500,10,3,17,17,-32,-32,0,0,supported,contradicted
+X,1,500,20,3,17,17,-32,-32,0,0,supported,contradicted
+X,1,1000,5,5,49,49,0,0,0,0,supported,supported
+X,1,1000,10,5,49,49,0,0,0,0,supported,supported
+X,1,1000,20,5,49,49,0,0,0,0,supported,supported
+X,1,2000,5,7,97,97,0,0,0,0,supported,supported
+X,1,2000,10,7,97,97,0,0,0,0,supported,supported
+X,1,2000,20,5,49,49,-48,-48,0,0,supported,supported
+X,1,3000,5,9,161,161,0,0,0,0,supported,supported
+X,1,3000,10,7 9,97,161,-64,0,-64,64,supported,supported
+X,1,3000,20,7,97,97,-64,-64,0,0,supported,supported
+X,1,5000,5,11 13 15,241,449,0,0,-208,208,unresolved,unresolved
+X,1,5000,10,9 11 13,161,337,-288,96,-96,176,unresolved,unresolved
+X,1,5000,20,7 9 11,97,241,-352,0,-144,144,unresolved,unresolved
+X,3,500,5,5,49,49,0,0,0,0,supported,supported
+X,3,500,10,3,17,17,-32,-32,0,0,supported,contradicted
+X,3,500,20,3,17,17,-32,-32,0,0,supported,contradicted
+X,3,1000,5,5,49,49,0,0,0,0,supported,supported
+X,3,1000,10,5,49,49,0,0,0,0,supported,supported
+X,3,1000,20,5,49,49,0,0,0,0,supported,supported
+X,3,2000,5,7,97,97,0,0,0,0,supported,supported
+X,3,2000,10,7,97,97,0,0,0,0,supported,supported
+X,3,2000,20,5,49,49,-48,-48,0,0,supported,supported
+X,3,3000,5,9,161,161,0,0,0,0,supported,supported
+X,3,3000,10,7 9,97,161,-64,0,-64,64,supported,supported
+X,3,3000,20,7,97,97,-64,-64,0,0,supported,supported
+X,3,5000,5,13 15 17,337,577,0,0,-240,112,unresolved,unresolved
+X,3,5000,10,11 13,241,337,-336,0,-96,96,supported,supported
+X,3,5000,20,9 11,161,241,-416,-96,-144,80,unresolved,unresolved
+Z,1,500,5,5,49,49,0,0,0,0,supported,supported
+Z,1,500,10,3,17,17,-32,-32,0,0,supported,contradicted
+Z,1,500,20,3,17,17,-32,-32,0,0,supported,contradicted
+Z,1,1000,5,5,49,49,0,0,0,0,supported,supported
+Z,1,1000,10,5,49,49,0,0,0,0,supported,supported
+Z,1,1000,20,5,49,49,0,0,0,0,supported,supported
+Z,1,2000,5,7,97,97,0,0,0,0,supported,supported
+Z,1,2000,10,7,97,97,0,0,0,0,supported,supported
+Z,1,2000,20,5,49,49,-48,-48,0,0,supported,supported
+Z,1,3000,5,9,161,161,0,0,0,0,supported,supported
+Z,1,3000,10,7 9,97,161,-64,0,-64,64,supported,supported
+Z,1,3000,20,7,97,97,-64,-64,0,0,supported,supported
+Z,1,5000,5,11 13,241,337,0,0,-96,208,unresolved,unresolved
+Z,1,5000,10,9 11 13,161,337,-176,96,-176,80,unresolved,unresolved
+Z,1,5000,20,9 11,161,241,-176,0,-80,0,supported,supported
+Z,3,500,5,5,49,49,0,0,0,0,supported,supported
+Z,3,500,10,3,17,17,-32,-32,0,0,supported,contradicted
+Z,3,500,20,3,17,17,-32,-32,0,0,supported,contradicted
+Z,3,1000,5,5,49,49,0,0,0,0,supported,supported
+Z,3,1000,10,5,49,49,0,0,0,0,supported,supported
+Z,3,1000,20,5,49,49,0,0,0,0,supported,supported
+Z,3,2000,5,7,97,97,0,0,0,0,supported,supported
+Z,3,2000,10,7,97,97,0,0,0,0,supported,supported
+Z,3,2000,20,5,49,49,-48,-48,0,0,supported,supported
+Z,3,3000,5,9,161,161,0,0,0,0,supported,supported
+Z,3,3000,10,7 9,97,161,-64,0,-64,64,supported,supported
+Z,3,3000,20,7,97,97,-64,-64,0,0,supported,supported
+Z,3,5000,5,11 13 15,241,449,0,0,-112,208,unresolved,unresolved
+Z,3,5000,10,11 13,241,337,-208,96,-96,96,supported,supported
+Z,3,5000,20,9 11,161,241,-288,0,-80,80,supported,supported

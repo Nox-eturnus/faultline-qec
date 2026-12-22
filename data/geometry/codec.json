@@ -1,0 +1,338 @@
+[
+  {
+    "compatible": 468,
+    "key": "willow-0",
+    "outside": 12,
+    "records": 10000,
+    "width": 480
+  },
+  {
+    "compatible": 708,
+    "key": "willow-1",
+    "outside": 12,
+    "records": 10000,
+    "width": 720
+  },
+  {
+    "compatible": 948,
+    "key": "willow-2",
+    "outside": 12,
+    "records": 10000,
+    "width": 960
+  },
+  {
+    "compatible": 1188,
+    "key": "willow-3",
+    "outside": 12,
+    "records": 10000,
+    "width": 1200
+  },
+  {
+    "compatible": 1428,
+    "key": "willow-4",
+    "outside": 12,
+    "records": 10000,
+    "width": 1440
+  },
+  {
+    "compatible": 1668,
+    "key": "willow-5",
+    "outside": 12,
+    "records": 10000,
+    "width": 1680
+  },
+  {
+    "compatible": 1908,
+    "key": "willow-6",
+    "outside": 12,
+    "records": 10000,
+    "width": 1920
+  },
+  {
+    "compatible": 2148,
+    "key": "willow-7",
+    "outside": 12,
+    "records": 10000,
+    "width": 2160
+  },
+  {
+    "compatible": 2388,
+    "key": "willow-8",
+    "outside": 12,
+    "records": 10000,
+    "width": 2400
+  },
+  {
+    "compatible": 468,
+    "key": "willow-9",
+    "outside": 12,
+    "records": 10000,
+    "width": 480
+  },
+  {
+    "compatible": 708,
+    "key": "willow-10",
+    "outside": 12,
+    "records": 10000,
+    "width": 720
+  },
+  {
+    "compatible": 948,
+    "key": "willow-11",
+    "outside": 12,
+    "records": 10000,
+    "width": 960
+  },
+  {
+    "compatible": 1188,
+    "key": "willow-12",
+    "outside": 12,
+    "records": 10000,
+    "width": 1200
+  },
+  {
+    "compatible": 1428,
+    "key": "willow-13",
+    "outside": 12,
+    "records": 10000,
+    "width": 1440
+  },
+  {
+    "compatible": 1668,
+    "key": "willow-14",
+    "outside": 12,
+    "records": 10000,
+    "width": 1680
+  },
+  {
+    "compatible": 1908,
+    "key": "willow-15",
+    "outside": 12,
+    "records": 10000,
+    "width": 1920
+  },
+  {
+    "compatible": 2148,
+    "key": "willow-16",
+    "outside": 12,
+    "records": 10000,
+    "width": 2160
+  },
+  {
+    "compatible": 2388,
+    "key": "willow-17",
+    "outside": 12,
+    "records": 10000,
+    "width": 2400
+  },
+  {
+    "compatible": 468,
+    "key": "willow-18",
+    "outside": 12,
+    "records": 10000,
+    "width": 480
+  },
+  {
+    "compatible": 708,
+    "key": "willow-19",
+    "outside": 12,
+    "records": 10000,
+    "width": 720
+  },
+  {
+    "compatible": 948,
+    "key": "willow-20",
+    "outside": 12,
+    "records": 10000,
+    "width": 960
+  },
+  {
+    "compatible": 1188,
+    "key": "willow-21",
+    "outside": 12,
+    "records": 10000,
+    "width": 1200
+  },
+  {
+    "compatible": 1428,
+    "key": "willow-22",
+    "outside": 12,
+    "records": 10000,
+    "width": 1440
+  },
+  {
+    "compatible": 1668,
+    "key": "willow-23",
+    "outside": 12,
+    "records": 10000,
+    "width": 1680
+  },
+  {
+    "compatible": 1908,
+    "key": "willow-24",
+    "outside": 12,
+    "records": 10000,
+    "width": 1920
+  },
+  {
+    "compatible": 2148,
+    "key": "willow-25",
+    "outside": 12,
+    "records": 10000,
+    "width": 2160
+  },
+  {
+    "compatible": 2388,
+    "key": "willow-26",
+    "outside": 12,
+    "records": 10000,
+    "width": 2400
+  },
+  {
+    "compatible": 468,
+    "key": "willow-27",
+    "outside": 12,
+    "records": 10000,
+    "width": 480
+  },
+  {
+    "compatible": 708,
+    "key": "willow-28",
+    "outside": 12,
+    "records": 10000,
+    "width": 720
+  },
+  {
+    "compatible": 948,
+    "key": "willow-29",
+    "outside": 12,
+    "records": 10000,
+    "width": 960
+  },
+  {
+    "compatible": 1188,
+    "key": "willow-30",
+    "outside": 12,
+    "records": 10000,
+    "width": 1200
+  },
+  {
+    "compatible": 1428,
+    "key": "willow-31",
+    "outside": 12,
+    "records": 10000,
+    "width": 1440
+  },
+  {
+    "compatible": 1668,
+    "key": "willow-32",
+    "outside": 12,
+    "records": 10000,
+    "width": 1680
+  },
+  {
+    "compatible": 1908,
+    "key": "willow-33",
+    "outside": 12,
+    "records": 10000,
+    "width": 1920
+  },
+  {
+    "compatible": 2148,
+    "key": "willow-34",
+    "outside": 12,
+    "records": 10000,
+    "width": 2160
+  },
+  {
+    "compatible": 2388,
+    "key": "willow-35",
+    "outside": 12,
+    "records": 10000,
+    "width": 2400
+  },
+  {
+    "compatible": 44,
+    "key": "X-3-2",
+    "outside": 4,
+    "records": 48,
+    "width": 48
+  },
+  {
+    "compatible": 68,
+    "key": "X-3-3",
+    "outside": 4,
+    "records": 72,
+    "width": 72
+  },
+  {
+    "compatible": 228,
+    "key": "X-5-2",
+    "outside": 12,
+    "records": 240,
+    "width": 240
+  },
+  {
+    "compatible": 348,
+    "key": "X-5-3",
+    "outside": 12,
+    "records": 360,
+    "width": 360
+  },
+  {
+    "compatible": 648,
+    "key": "X-7-2",
+    "outside": 24,
+    "records": 672,
+    "width": 672
+  },
+  {
+    "compatible": 984,
+    "key": "X-7-3",
+    "outside": 24,
+    "records": 1008,
+    "width": 1008
+  },
+  {
+    "compatible": 44,
+    "key": "Z-3-2",
+    "outside": 4,
+    "records": 48,
+    "width": 48
+  },
+  {
+    "compatible": 68,
+    "key": "Z-3-3",
+    "outside": 4,
+    "records": 72,
+    "width": 72
+  },
+  {
+    "compatible": 228,
+    "key": "Z-5-2",
+    "outside": 12,
+    "records": 240,
+    "width": 240
+  },
+  {
+    "compatible": 348,
+    "key": "Z-5-3",
+    "outside": 12,
+    "records": 360,
+    "width": 360
+  },
+  {
+    "compatible": 648,
+    "key": "Z-7-2",
+    "outside": 24,
+    "records": 672,
+    "width": 672
+  },
+  {
+    "compatible": 984,
+    "key": "Z-7-3",
+    "outside": 24,
+    "records": 1008,
+    "width": 1008
+  }
+]

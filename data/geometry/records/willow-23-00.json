@@ -1,0 +1,30 @@
+{
+  "S1": {
+    "bad": 66323,
+    "harm": 1067,
+    "harm_records": 956,
+    "repair": 440,
+    "repair_records": 375,
+    "sha256": "4d7f5a7da32d3a2cb7050c2c93a6e63e34e0e35ff46dff056e9c5e4e64a4e983"
+  },
+  "S2": {
+    "bad": 113581,
+    "harm": 64692,
+    "harm_records": 7944,
+    "repair": 16807,
+    "repair_records": 2053,
+    "sha256": "03f5f223577036befa968178adac53196555f365e2ab1e18a84b35d62c257a02"
+  },
+  "clean": 2053,
+  "clean_hash": "dc6e7124b33790a6a91ce8ce5086eb79661074ef6915af54f415f368931cfd72",
+  "config": "3d0a1067483015bb3a8c13eee898bc7fc3907d1ddc25728ac6de4139ebe7a2ce",
+  "job": [
+    "willow",
+    23,
+    0
+  ],
+  "seeds": [
+    12476406619213533206,
+    7636545216315685354
+  ]
+}

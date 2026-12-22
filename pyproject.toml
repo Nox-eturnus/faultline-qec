@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faultline-qec"
+version = "1.0.0"
+description = "Classical fault injection along the readout, decoding and correction path of quantum error-correction memories"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "Aarush Das Bansiwal"}]
+dependencies = ["numpy>=2.0", "scipy", "stim>=1.16", "PyMatching>=2.4", "chromobius>=1.1.1", "networkx"]
+
+[project.optional-dependencies]
+figures = ["matplotlib"]
+training = ["cupy-cuda12x"]
+
+[tool.setuptools.packages.find]
+include = ["faultline*"]
+
+[tool.setuptools.package-data]
+"faultline.experiments" = ["*.json"]
+"faultline.decoders" = ["models/*.npz"]
+"faultline.decoders.kernels" = ["*.cpp", "*.dll", "*.so", "third_party/ldpc/*"]

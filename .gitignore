@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+results/
+figures/output/
+*.dll
+*.so
+*.dylib
+google_reinforcement_learning_qec.zip

@@ -1,0 +1,22 @@
+{
+  "S2": {
+    "bad": 2989,
+    "harm": 2947,
+    "harm_records": 2947,
+    "repair": 22,
+    "repair_records": 22,
+    "sha256": "fafbc3360e11852aacf48c9b1a8079b8773cabce1de8e080e89ec3cc52e24d20"
+  },
+  "clean": 64,
+  "clean_hash": "9c73553d7b3355f5a2af7e4dca7e2bfabaee889139fa5053f35c9e3cc8bdac27",
+  "config": "3d0a1067483015bb3a8c13eee898bc7fc3907d1ddc25728ac6de4139ebe7a2ce",
+  "job": [
+    "test",
+    0,
+    49
+  ],
+  "seeds": [
+    12615768146783832861,
+    10245867621973718053
+  ]
+}
