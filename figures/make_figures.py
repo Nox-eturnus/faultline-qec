@@ -90,17 +90,21 @@ def fig1():
         a.set_ylim(-0.9, 1.9)
         a.axis("off")
         a.text(3, 1.75, title, ha="center", fontsize=8.8, fontweight="bold")
-        reads = [0, 0, 1, 1, 1, 1, 1] if flip == "raw" else [0, 0, 0, 0, 0, 0, 0]
-        if flip == "raw":
-            reads = [0, 0, 0, 1, 0, 0, 0]
-        events = [reads[i] ^ reads[i - 1] if i else reads[0] for i in range(7)]
+        reads = [0, 0, 0, 1, 0, 0, 0] if flip == "raw" else [0] * 7
+        # event i compares readings i and i + 1 and is drawn between them
+        events = [reads[i] ^ reads[i + 1] for i in range(6)]
         if flip == "det":
-            events[3] = 1
+            events[3] ^= 1
+        for i in range(6):
+            for t in (i, i + 1):
+                hot = flip == "raw" and t == 3
+                a.plot([t, i + 0.5], [0.8, 0], color=ORANGE if hot else "#b5b5b5", lw=1.3 if hot else 0.7, zorder=1)
         for t in range(7):
             a.add_patch(Rectangle((t - 0.32, 0.8), 0.64, 0.5, fc="#fde0d6" if (flip == "raw" and t == 3) else "white",
                                   ec=INK2, lw=0.6))
             a.text(t, 1.05, str(reads[t]), ha="center", va="center", fontsize=8)
-            a.add_patch(plt.Circle((t, 0), 0.2, fc=ORANGE if events[t] else "white", ec=INK2, lw=0.6))
+        for i in range(6):
+            a.add_patch(plt.Circle((i + 0.5, 0), 0.2, fc=ORANGE if events[i] else "white", ec=INK2, lw=0.6, zorder=2))
         a.text(-0.55, 1.05, "readings", ha="right", va="center", fontsize=7.6, color=INK2)
         a.text(-0.55, 0, "events", ha="right", va="center", fontsize=7.6, color=INK2)
         msg = ("two events in time: an ordinary\nmeasurement error" if flip == "raw"
@@ -403,7 +407,7 @@ def fig6():
     ax.set_yticklabels([c[2] for c in codes][::-1], fontsize=7.8)
     ax.set_xlabel("Extra failures per injected flip, 2% noise")
     ax.set_xlim(-0.03, 1.03)
-    ax.legend(loc="lower right", fontsize=7, ncol=1, bbox_to_anchor=(1.02, 0.0), handletextpad=0.2)
+    ax.legend(loc="upper center", fontsize=7.5, ncol=3, bbox_to_anchor=(0.4, -0.2), handletextpad=0.1, columnspacing=1)
     ax.grid(axis="y", visible=False)
     label(ax, "a")
 
