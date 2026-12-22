@@ -75,7 +75,7 @@ Derived from Google's public Willow surface-code records (Zenodo record 17566522
 computed in this work are included, not the original records. `willow/site_cost.csv` gives the cost
 of raw-reading and detection-event flips on the ten-cycle runs. `geometry/simulation.csv` and
 `geometry/willow.csv` compare the boundary count g = (R + 1)/(4R) and its repair-corrected form
-g(1 − 2p) with 36 simulated and 36 longer hardware settings. `geometry/representation_ranks.csv`
+g(1 − 2p) with 36 simulated and 36 hardware settings. `geometry/representation_ranks.csv`
 gives, for 88 layouts, the smallest fraction of bits of any lossless re-encoding that cannot behave
 like raw readings, and `geometry/constructed_encoding_bound.csv` the cost bound for the
 spanning-tree encoding.

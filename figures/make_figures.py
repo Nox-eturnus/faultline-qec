@@ -179,10 +179,10 @@ def fig3():
     ref = [mid(r, "refined_lo", "refined_hi") for r in sim]
     ax.plot([0.15, 0.36], [0.15, 0.36], color=INK2, lw=0.8)
     ax.scatter(geo, meas, s=14, color=ORANGE, label="Geometry g", zorder=3)
-    ax.scatter(ref, meas, s=14, color=BLUE, label="Refined g(1 \u2212 2p)", zorder=3)
+    ax.scatter(ref, meas, s=14, color=BLUE, label="Corrected g(1 \u2212 2p)", zorder=3)
     ax.set_xlabel("Predicted signed excess")
     ax.set_ylabel("Measured signed excess")
-    ax.set_title("36 new simulated settings", loc="left")
+    ax.set_title("36 simulated settings", loc="left")
     ax.legend(loc="upper left", fontsize=7.6)
     label(ax, "a")
 
@@ -198,7 +198,7 @@ def fig3():
     rs.sort(key=lambda r: int(r["rounds"]))
     ax.plot([int(r["rounds"]) for r in rs], [100 * float(r["geometry"]) for r in rs], "--", color=INK2, lw=1.1)
     ax.text(62, 26.3, "geometry only", fontsize=7.6, color=INK2)
-    ax.text(21, 7.3, "solid: measured, dotted: refined", fontsize=7.6, color=INK2)
+    ax.text(21, 7.3, "solid: measured, dotted: corrected", fontsize=7.6, color=INK2)
     s1 = [100 * mid(r, "s1_lo", "s1_hi") for r in wil]
     ax.axhspan(min(s1), max(s1) + 0.05, color=BLUE, alpha=0.25, lw=0)
     ax.text(21, 1.2, "raw-reading flips, all runs", fontsize=7.6, color=INK2)

@@ -1,5 +1,5 @@
 """Tests of the boundary-count prediction g = (R+1)/(4R) and its repair-corrected form g(1-2p) on
-new simulated settings and on longer Willow records (20 to 100 cycles)."""
+36 simulated settings and on Willow records of 20 to 100 cycles."""
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from functools import lru_cache
 from itertools import product
