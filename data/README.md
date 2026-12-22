@@ -79,3 +79,8 @@ g(1 − 2p) with 36 simulated and 36 longer hardware settings. `geometry/represe
 gives, for 88 layouts, the smallest fraction of bits of any lossless re-encoding that cannot behave
 like raw readings, and `geometry/constructed_encoding_bound.csv` the cost bound for the
 spanning-tree encoding.
+
+## Licence
+
+Creative Commons Attribution 4.0 International (CC BY 4.0), see `LICENSE`. Please cite the article
+when using the data.

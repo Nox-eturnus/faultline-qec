@@ -103,3 +103,9 @@ retrains them on a GPU with CuPy.
 
 `faultline/decoders/kernels/third_party/ldpc` contains headers from
 [ldpc](https://github.com/quantumgizmos/ldpc) 2.4.1 by Joschka Roffe under the MIT licence.
+
+## Licence
+
+The code is released under the MIT licence (`LICENSE`). Everything in `data/` is released under the
+Creative Commons Attribution 4.0 International licence (`data/LICENSE`). The bundled ldpc headers
+keep their own MIT licence.

@@ -8,6 +8,8 @@ version = "1.0.0"
 description = "Classical fault injection along the readout, decoding and correction path of quantum error-correction memories"
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "faultline/decoders/kernels/third_party/ldpc/LICENSE"]
 authors = [{name = "Aarush Das Bansiwal"}]
 dependencies = ["numpy>=2.0", "scipy", "stim>=1.16", "PyMatching>=2.4", "chromobius>=1.1.1", "networkx"]
 
