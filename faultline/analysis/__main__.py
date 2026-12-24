@@ -12,7 +12,8 @@ from faultline.io import willow_archive
 STEPS = ("analysis.site_cost", "analysis.site_cost_details", "analysis.detector_priors",
          "analysis.decoder_faults", "analysis.protection", "certificates",
          "analysis.cross_code", "analysis.growth_reference", "analysis.rate_limits",
-         "analysis.budgets", "analysis.boundary_geometry", "analysis.readout_line")
+         "analysis.budgets", "analysis.boundary_geometry", "analysis.readout_line",
+         "analysis.fault_budget")
 WILLOW = ("signatures", "encoding", "analysis.encoding_bound")
 
 if __name__ == "__main__":

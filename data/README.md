@@ -11,7 +11,8 @@ endpoint.
 
 Each folder has the same structure. `records/` holds the output of the matching runner in
 `faultline.experiments`, one entry per block of shots with its seed or checksum, and `config.json`
-the plan it followed (`readout_line` follows the plans of `site_cost` and `geometry`). The tables next to it are written by `faultline.analysis` from those records,
+the plan it followed (`readout_line` and `final_readings` follow the plans of `site_cost` and `geometry`, and the
+plans of `raw_rate` and `union_find_memory` are in their runners). The tables next to it are written by `faultline.analysis` from those records,
 and `summary.json` keeps all quantities at full precision. `SHA256SUMS.txt` lists a checksum for
 every file.
 
@@ -39,6 +40,27 @@ surface code instead of the edge line used elsewhere. `records/` replays 10,000 
 `willow.csv` the edge and middle lines. `memory_rates.csv` gives the clean failure rate per round in the
 200 settings, measured or extrapolated in the distance, and `rate_limits.csv` the flip rates per bit
 that add one tenth of it.
+
+## final_readings
+
+Cost of a flipped detection event when the decoder also uses the final readings of the data qubits,
+whose parity around a check of the stored type equals that of all events of the check. `records/`
+replays 10,000 to 200,000 shots of the 200 `site_cost` settings and all 36 Willow sets of `geometry`.
+`surface.csv` and `willow.csv` give counts and bounds, and `allowed` is the flip rate per bit that adds one tenth
+to the failure rate of the memory.
+
+## raw_rate
+
+Raw readings flipped at random at 0.05% to 0.4% per reading in the 54 settings with *d* rounds and a measured
+failure rate, and at higher rates where 0.4% adds less than one tenth. `tolerance.csv` gives the added failures as a share of the clean ones (`share_*`, with standard
+errors `error_*`) and the interpolated rate that adds one tenth (`tolerated`, with its `relative_error`).
+
+## union_find_memory
+
+Clean failures of the bit-level union-find decoder in the 15 settings of `protection`. `registers.csv` combines
+them with `budgets/reliability.csv` and gives the cost of a flipped register bit, over all registers (`all_*`)
+and for the cluster parities (`parity_*`), without and with the check of the answer, and the flip rate per bit and
+decoding that adds one tenth to these failures.
 
 ## detector_priors (Section 3.4)
 

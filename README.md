@@ -91,6 +91,9 @@ records that already exist.
 | `python -m faultline.experiments.willow_costs` | flips in hardware records | `encoding_bound` |
 | `python -m faultline.experiments.boundary_geometry run` | the boundary formula in simulation and hardware | `encoding_bound` |
 | `python -m faultline.experiments.readout_line surface` and `willow` | cost of a flip when the logical value is read along any line | reads `site_cost`, `boundary_geometry` |
+| `python -m faultline.experiments.final_readings surface` and `willow` | cost of a flipped event when the decoder also uses the final data readings | reads `site_cost`, `boundary_geometry` |
+| `python -m faultline.experiments.raw_rate run` | rate of random raw-reading flips that a memory tolerates | reads `readout_line` |
+| `python -m faultline.experiments.union_find_memory run` | clean failure rate of the bit-level union-find decoder | |
 
 The full set is a long computation, so start with a part. `--cells` runs part of the site-cost
 plan, for example `python -m faultline.experiments.site_cost run --cells 229`, and
