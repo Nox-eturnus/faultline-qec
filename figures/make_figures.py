@@ -335,8 +335,8 @@ def fig5():
     res = rd("protection/residuals.csv")
     fig, axs = plt.subplots(1, 2, figsize=(W, 2.9))
     ax = axs[0]
-    groups = [("parity", "UF cluster parity", RED), ("root", "UF root pointers", VIOLET),
-              ("boundary", "UF boundary flag", AQUA)]
+    groups = [("parity", "Union-find cluster parity", RED), ("root", "Union-find root pointers", VIOLET),
+              ("boundary", "Union-find boundary flag", AQUA)]
     for key, name, col in groups:
         xs, ys, es = [], [], []
         for r in res:
@@ -350,15 +350,14 @@ def fig5():
     ax.scatter([100 * float(r["fraction"]) for r in m], [0] * len(m), s=14, color=BLUE, zorder=3,
                label="Matching input and output")
     ax.axhline(1, color=INK2, lw=0.8, ls="--")
-    ax.axhline(10, color=INK2, lw=0.8, ls=":")
     ax.axvline(5, color=INK2, lw=0.8, ls="--")
-    ax.text(5.15, -30, "5% gate budget", fontsize=7.4, color=INK2)
-    ax.text(0.2, 11.5, "10% residual", fontsize=7.4, color=INK2)
+    ax.text(5.15, -30, "5% cost budget", fontsize=7.4, color=INK2)
     ax.text(0.2, -6.5, "1% target", fontsize=7.4, color=INK2)
     ax.set_xlim(0, 13)
-    ax.set_xlabel("Checker gates / decoder gates (%)")
+    ax.set_xlabel("Checker cost / decoder register cost (%)")
     ax.set_ylabel("Excess left after checking (%)")
-    ax.legend(loc="upper left", fontsize=7.2, bbox_to_anchor=(0.0, 0.93))
+    ax.legend(loc="upper left", fontsize=7.2, bbox_to_anchor=(0.0, 0.93), frameon=True, facecolor="white",
+              edgecolor="none", framealpha=1)
     label(ax, "a")
 
     ax = axs[1]
@@ -420,15 +419,21 @@ def fig6():
                        [float(r["eps_lo"]) for r in rs], s=8, marker=mk, color=col, lw=0, alpha=0.8,
                        label=f"{b} memory, {'d' if m == '1' else '3d'} rounds")
     ax.axhline(1e-12, color=INK2, lw=0.8, ls="--")
-    ax.text(13, 2.0e-12, "1e-12 link BER", fontsize=7.2, color=INK2)
-    ax.axhline(1e-4, color=BLUE, lw=0.8, ls=":")
-    ax.text(3, 1.4e-4, "raw-reading rate tested: suppression kept", fontsize=7.2, color=INK2)
     ax.set_yscale("log")
-    ax.set_ylim(1e-16, 1e-3)
     ax.set_xticks([3, 7, 11, 15, 19])
     ax.set_xlabel("Code distance d")
-    ax.set_ylabel("Allowed flip rate per\ndetection-event bit")
-    ax.legend(loc="center right", fontsize=6.8, markerscale=1.6, bbox_to_anchor=(1.0, 0.6))
+    # the same test for raw readings: one added failure per 10^12 rounds with d^2 - 1 readings per round
+    raw = [(int(r["distance"]), 1e-12 / ((int(r["distance"]) ** 2 - 1) * float(r["raw_hi"])))
+           for r in rd("site_cost/raw_and_event_bounds.csv")]
+    ax.scatter([d for d, _ in raw], [e for _, e in raw], s=8, marker="^", color=BLUE, lw=0, alpha=0.8)
+    VALUES["fig6b_raw_limits"] = [min(e for _, e in raw), max(e for _, e in raw)]
+    ax.text(3, 2.2e-9, "raw readings, all 200 settings", fontsize=7.2, color=INK2)
+    ax.text(3, 4.0e-15, "detection events", fontsize=7.2, color=INK2)
+    ax.text(12.4, 1.35e-12, "link reference", fontsize=7.2, color=INK2)
+    ax.set_ylim(1e-15, 1e-8)
+    ax.set_ylabel("Allowed flip rate per bit")
+    ax.legend(loc="upper center", fontsize=7.2, ncol=2, markerscale=1.6, bbox_to_anchor=(0.45, -0.2),
+              handletextpad=0.1, columnspacing=1)
     label(ax, "b")
     fig.tight_layout(w_pad=2.2)
     save(fig, "fig6.png")
