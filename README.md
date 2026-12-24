@@ -90,6 +90,7 @@ records that already exist.
 | `python -m faultline.experiments.suppression run` | error suppression with corrupted readings | `rate_limits` |
 | `python -m faultline.experiments.willow_costs` | flips in hardware records | `encoding_bound` |
 | `python -m faultline.experiments.boundary_geometry run` | the boundary formula in simulation and hardware | `encoding_bound` |
+| `python -m faultline.experiments.readout_line surface` and `willow` | cost of a flip when the logical value is read along any line | reads `site_cost`, `boundary_geometry` |
 
 The full set is a long computation, so start with a part. `--cells` runs part of the site-cost
 plan, for example `python -m faultline.experiments.site_cost run --cells 229`, and

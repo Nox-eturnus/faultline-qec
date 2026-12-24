@@ -11,7 +11,7 @@ endpoint.
 
 Each folder has the same structure. `records/` holds the output of the matching runner in
 `faultline.experiments`, one entry per block of shots with its seed or checksum, and `config.json`
-the plan it followed. The tables next to it are written by `faultline.analysis` from those records,
+the plan it followed (`readout_line` follows the plans of `site_cost` and `geometry`). The tables next to it are written by `faultline.analysis` from those records,
 and `summary.json` keeps all quantities at full precision. `SHA256SUMS.txt` lists a checksum for
 every file.
 
@@ -30,6 +30,15 @@ parts per million (ppm). `records/NNN.jsonl.gz` holds entry NNN of
 | `distance_curves.csv` | Predicted and observed best distance on 60 curves. |
 | `boundary_vulnerability.csv` | Change and repair rates per setting. |
 | `adjacent_noise_levels.csv` | Effect of raising the event-bit error rate one step. |
+
+## readout_line
+
+Cost of the same flips when the logical value is read along any of the *d* parallel lines of the
+surface code instead of the edge line used elsewhere. `records/` replays 10,000 or 40,000 shots of the 100
+`site_cost` settings with *d* rounds and all 36 Willow sets of `geometry`. `surface.csv` lists every line and
+`willow.csv` the edge and middle lines. `memory_rates.csv` gives the clean failure rate per round in the
+200 settings, measured or extrapolated in the distance, and `rate_limits.csv` the flip rates per bit
+that add one tenth of it.
 
 ## detector_priors (Section 3.4)
 
