@@ -94,6 +94,8 @@ records that already exist.
 | `python -m faultline.experiments.final_readings surface` and `willow` | cost of a flipped event when the decoder also uses the final data readings | reads `site_cost`, `boundary_geometry` |
 | `python -m faultline.experiments.raw_rate run` | rate of random raw-reading flips that a memory tolerates | reads `readout_line` |
 | `python -m faultline.experiments.union_find_memory run` | clean failure rate of the bit-level union-find decoder | |
+| `python -m faultline.experiments.stopped_runs checked` and `codes` | register flips split into runs that stop and runs that finish | reads `protection`, `cross_code` |
+| `python -m faultline.experiments.resent_frames surface` and `codes` | address-list flips when invalid frames are sent again | reads `site_cost`, `cross_code` |
 
 The full set is a long computation, so start with a part. `--cells` runs part of the site-cost
 plan, for example `python -m faultline.experiments.site_cost run --cells 229`, and

@@ -2,10 +2,10 @@
 
     python -m faultline.decoders.kernels [compiler]
 
-compiles decoders.cpp (bit-level union-find and six-bit min-sum BP+OSD) and bicycle_bp.cpp
-(two-layer bicycle checks) against the bundled LDPC 2.4.1 headers (MIT licence). The published
-results used MinGW-w64 GCC 8.1.0 with the flags below. Set FAULTLINE_KERNELS to use libraries
-built elsewhere.
+compiles decoders.cpp (bit-level union-find and six-bit min-sum BP+OSD), union_find_timed.cpp
+(union-find with a flip at a chosen growth step) and bicycle_bp.cpp (two-layer bicycle checks)
+against the bundled LDPC 2.4.1 headers (MIT licence). The published results used MinGW-w64
+GCC 8.1.0 with the flags below. Set FAULTLINE_KERNELS to use libraries built elsewhere.
 """
 import os
 import subprocess
@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SUFFIX = ".dll" if sys.platform == "win32" else ".so"
-NAMES = ("decoders", "bicycle_bp")
+NAMES = ("decoders", "bicycle_bp", "union_find_timed")
 
 
 def library(name):

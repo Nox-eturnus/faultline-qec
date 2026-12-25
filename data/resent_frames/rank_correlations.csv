@@ -1,0 +1,45 @@
+kind,tier,ppm,a,b,lower,upper,decision,orders
+order,0,5000,matching,,,,S6 > S2 > S5 > S3 > S1,1
+order,0,5000,UF,,,,S6 > S2 > S3 > S5 > S1,1
+order,0,5000,colour,,,,S6 > S2 > S5 > S3 > S1,1
+order,0,5000,bicycle,,,,S6 > S2 > S3 > S1 > S5,3
+order,0,5000,toric,,,,S6 > S2 > S5 > S3 > S1,1
+pair,0,5000,matching,UF,0.820782681668,0.820782681668,support,
+pair,0,5000,matching,colour,1.0,1.0,support,
+pair,0,5000,matching,bicycle,0.564288093647,0.820782681668,unresolved,
+pair,0,5000,UF,colour,0.820782681668,0.820782681668,support,
+pair,0,5000,UF,bicycle,0.9,1.0,support,
+pair,0,5000,colour,bicycle,0.564288093647,0.820782681668,unresolved,
+order,0,20000,matching,,,,S6 > S2 > S5 > S3 > S1,1
+order,0,20000,UF,,,,S6 > S2 > S3 > S1 > S5,1
+order,0,20000,colour,,,,S6 > S2 > S5 > S3 > S1,1
+order,0,20000,bicycle,,,,S6 > S2 > S3 > S1 > S5,3
+order,0,20000,toric,,,,S6 > S2 > S5 > S3 > S1,1
+pair,0,20000,matching,UF,0.564288093647,0.564288093647,contradiction,
+pair,0,20000,matching,colour,1.0,1.0,support,
+pair,0,20000,matching,bicycle,0.564288093647,0.820782681668,unresolved,
+pair,0,20000,UF,colour,0.564288093647,0.564288093647,contradiction,
+pair,0,20000,UF,bicycle,0.9,1.0,support,
+pair,0,20000,colour,bicycle,0.564288093647,0.820782681668,unresolved,
+order,1,5000,matching,,,,S6 > S2 > S5 > S3 > S1,1
+order,1,5000,UF,,,,S6 > S2 > S3 > S5 > S1,1
+order,1,5000,colour,,,,S6 > S2 > S5 > S3 > S1,1
+order,1,5000,bicycle,,,,S6 > S2 > S3 > S1 > S5,3
+order,1,5000,toric,,,,S6 > S2 > S5 > S3 > S1,1
+pair,1,5000,matching,UF,0.820782681668,0.820782681668,support,
+pair,1,5000,matching,colour,1.0,1.0,support,
+pair,1,5000,matching,bicycle,0.564288093647,0.820782681668,unresolved,
+pair,1,5000,UF,colour,0.820782681668,0.820782681668,support,
+pair,1,5000,UF,bicycle,0.9,1.0,support,
+pair,1,5000,colour,bicycle,0.564288093647,0.820782681668,unresolved,
+order,1,20000,matching,,,,S6 > S2 > S5 > S3 > S1,1
+order,1,20000,UF,,,,S6 > S2 > S3 > S5 > S1,1
+order,1,20000,colour,,,,S6 > S2 > S5 > S3 > S1,1
+order,1,20000,bicycle,,,,S6 > S2 > S3 > S1 > S5,3
+order,1,20000,toric,,,,S6 > S2 > S5 > S3 > S1,1
+pair,1,20000,matching,UF,0.820782681668,0.820782681668,support,
+pair,1,20000,matching,colour,1.0,1.0,support,
+pair,1,20000,matching,bicycle,0.564288093647,0.820782681668,unresolved,
+pair,1,20000,UF,colour,0.820782681668,0.820782681668,support,
+pair,1,20000,UF,bicycle,0.9,1.0,support,
+pair,1,20000,colour,bicycle,0.564288093647,0.820782681668,unresolved,

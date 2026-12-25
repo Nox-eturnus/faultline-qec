@@ -7,12 +7,12 @@ Every injected shot was decoded twice, once clean and once with the fault, so al
 `harm` counts shots that failed only with the fault, `repair` shots that failed only without it, and
 the signed excess per flip is (harm − repair)/n. Intervals are simultaneous 95% Clopper–Pearson
 bounds unless a column says otherwise. Bounds resting on fewer than 100 events carry a zero lower
-endpoint.
+endpoint, except in `final_readings` and `stopped_runs`, whose tables keep the exact bounds.
 
 Each folder has the same structure. `records/` holds the output of the matching runner in
 `faultline.experiments`, one entry per block of shots with its seed or checksum, and `config.json`
 the plan it followed (`readout_line` and `final_readings` follow the plans of `site_cost` and `geometry`, and the
-plans of `raw_rate` and `union_find_memory` are in their runners). The tables next to it are written by `faultline.analysis` from those records,
+plans of `raw_rate`, `union_find_memory`, `stopped_runs` and `resent_frames` are in their runners). The tables next to it are written by `faultline.analysis` from those records,
 and `summary.json` keeps all quantities at full precision. `SHA256SUMS.txt` lists a checksum for
 every file.
 
@@ -61,6 +61,25 @@ Clean failures of the bit-level union-find decoder in the 15 settings of `protec
 them with `budgets/reliability.csv` and gives the cost of a flipped register bit, over all registers (`all_*`)
 and for the cluster parities (`parity_*`), without and with the check of the answer, and the flip rate per bit and
 decoding that adds one tenth to these failures.
+
+## stopped_runs
+
+Flips of union-find register bits, with the runs in which the decoder stops counted apart. A flipped root pointer can take
+a value that no vertex uses, and the bit-level decoder then returns an empty correction. `records/checked-*` replays the
+union-find part of `protection` and repeats each flip at a random growth step, and `records/codes-*` replays the union-find
+part of `cross_code`. `registers.csv` lists every register plane. `mixtures.csv` gives a random register bit and a parity
+bit per setting, with the cost of all, stopped (`stopped`) and other (`finished`) runs, the parts of the latter that a check
+of the answer catches and leaves, and the flip rate per bit and decoding that adds one tenth to the failures of
+`union_find_memory`.
+
+## resent_frames
+
+Flips of address-list bits when a frame that cannot be valid is sent again. `records/surface-*` replays 4,000 to 40,000
+shots of the 200 `site_cost` settings, on the middle line too for *d* rounds, and `records/codes-*` replays the link part of
+`cross_code`. `links.csv` compares the failures added at equal flip rates per bit, which are the bits sent times the cost of
+a flip, with those of plain events. `codes.csv` gives the cost of a flip for frames decoded as received and sent again, and
+`rank_correlations.csv` repeats the comparisons of `cross_code` with frames sent again and without stopped runs. In the
+run-length format every single flip gives an invalid frame, so nothing is left to count.
 
 ## detector_priors (Section 3.4)
 
