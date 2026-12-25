@@ -4,6 +4,7 @@ final_readings/surface.csv      cost of a detection-event flip when the decoder 
 final_readings/willow.csv       the same on Willow records of 20 to 100 cycles
 data_readings/surface.csv       cost of a flip of a final data reading, before or after the last events are formed, 200 settings
 data_readings/willow.csv        the same on Willow records of 20 to 100 cycles
+correlated_matching/willow.csv  cost of the flips on Willow records with the second pass of correlated matching
 raw_rate/tolerance.csv          measured rate of random raw-reading flips that adds one tenth, 54 settings
 union_find_memory/registers.csv clean failure rate of the union-find decoder and the allowed rates for its registers
 """
@@ -74,10 +75,10 @@ def willow():
 WAYS = ("before", "standard", "final")
 
 
-def flipped_reading(r, bound):
-    """Counts and signed excess of the three ways to flip a final data reading (see experiments.data_readings)."""
+def flips(r, bound, ways):
+    """Counts and signed excess of each kind of flip in one record."""
     row = {}
-    for way in WAYS:
+    for way in ways:
         c = dict(harm=r[way][0], repair=r[way][1], n=r["n"])
         row |= {f"{way}_{k}": v for k, v in dict(harm=c["harm"], repair=c["repair"], **signed(c, bound)).items()}
     return row
@@ -89,7 +90,7 @@ def data_surface():
            for r in load("readout_line", "memory_rates.csv")}
     for r in records("data_readings", "surface-*.json"):
         b, d, m, ppm = r["key"]
-        row = flipped_reading(r, exact)
+        row = flips(r, exact, WAYS)
         room = SHARE * own[b, d, d * m, ppm] * d * m / d ** 2
         yield dict(basis=b, distance=d, rounds=d * m, physical_ppm=ppm, n=r["n"], clean=r["clean"], **row,
                    **{f"{way}_allowed": room / row[f"{way}_hi"] for way in WAYS})
@@ -97,7 +98,13 @@ def data_surface():
 
 def data_willow():
     for r in records("data_readings", "willow-*.json"):
-        yield dict(**{k: r[k] for k in ("calibration", "basis", "rounds", "n", "clean")}, **flipped_reading(r, kl))
+        yield dict(**{k: r[k] for k in ("calibration", "basis", "rounds", "n", "clean")}, **flips(r, kl, WAYS))
+
+
+def correlated():
+    for r in records("correlated_matching", "willow-*.json"):
+        yield dict(**{k: r[k] for k in ("calibration", "basis", "rounds", "n", "clean", "archive")},
+                   **flips(r, kl, ("S1", "S2", "middle", "final")))
 
 
 def crossing(rates, share):
@@ -146,6 +153,7 @@ def main():
     table(results("final_readings") / "willow.csv", willow())
     table(results("data_readings") / "surface.csv", data_surface())
     table(results("data_readings") / "willow.csv", data_willow())
+    table(results("correlated_matching") / "willow.csv", correlated())
     table(results("raw_rate") / "tolerance.csv", tolerance())
     table(results("union_find_memory") / "registers.csv", registers())
 

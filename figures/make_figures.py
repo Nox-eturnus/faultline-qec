@@ -61,7 +61,7 @@ def fig1():
     ax.set_ylim(0, 40)
     ax.axis("off")
     stages = [("Qubit\nreadout", None, "#f0f0f0"), ("Raw readings", "S1", "#d6efe2"),
-              ("Detection\nevents", "S2", "#fde0d6"), ("Link or\ncompression", "S3", "#fde0d6"),
+              ("Detection\nevents", "S2", "#fde0d6"), ("Link or\ncompression", "S3", "#fdf0cc"),
               ("Decoder\npriors, state", "S4, S5", "#fdf0cc"), ("Correction", "S6", "#fde0d6"),
               ("Pauli frame,\nlogical bit", "S7", "#fde0d6"), ("Controller\nbranch", "S8", "#fde0d6")]
     x0, w, gap = 1.0, 10.9, 1.45
@@ -79,7 +79,7 @@ def fig1():
             fontsize=7.8, color=INK2)
     for x, col, txt in [(2, "#d6efe2", "Same as a measurement error"),
                         (33, "#fde0d6", "Matches no single expected fault"),
-                        (67, "#fdf0cc", "Depends on how the decoder uses it")]:
+                        (67, "#fdf0cc", "Depends on the format or the decoder")]:
         ax.add_patch(Rectangle((x, 6.2), 2.6, 2.6, fc=col, ec=INK2, lw=0.6))
         ax.text(x + 3.6, 7.5, txt, va="center", fontsize=7.8)
 

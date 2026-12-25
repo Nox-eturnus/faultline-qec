@@ -6,7 +6,7 @@ import numpy as np
 import pymatching
 
 from faultline.experiments import final_readings as final
-from faultline.experiments import data_readings, raw_rate, site_cost
+from faultline.experiments import correlated_matching, data_readings, raw_rate, site_cost
 from faultline.io import read
 from faultline.syndrome import convert, decode, setup, toggle
 
@@ -122,6 +122,31 @@ class DataReadings(unittest.TestCase):
         parts = [data_readings.surface_block(i, b) for b in range(r["blocks"])]
         for k in data_readings.WAYS:
             self.assertEqual(np.sum([p[k] for p in parts], 0).tolist(), r[k])
+
+
+class CorrelatedMatching(unittest.TestCase):
+    def test_unflipped_records(self):
+        """Without a flip the extra nodes leave the answers of correlated matching unchanged, and the pass changes some."""
+        pipe, events, data, _ = final.model("X", 5, 1, 5000)
+        meas = pipe.circuit.compile_sampler(seed=10).sample(20000, bit_packed=True)
+        det, obs = convert(pipe, meas)
+        dem = pipe.circuit.detector_error_model(decompose_errors=True)
+        graph = correlated_matching.matching(dem)
+        joined = final.extended(correlated_matching.matching(dem), events, pipe.n_syn)
+        plain = correlated_matching.answers(graph, det)
+        extra = final.broken(det, final.parity(meas, data), events)
+        self.assertTrue(np.array_equal(plain, correlated_matching.answers(joined, final.join(det, pipe.n_syn, extra))))
+        self.assertLess((plain != obs[:, 0]).sum(), decode(pipe, det, obs).sum())
+
+    def test_published_records(self):
+        """With the pass, clean failures lie within half a point of those in the archive and below those of the standard decoder."""
+        for i in range(36):
+            r = read(DATA / "correlated_matching" / "records" / f"willow-{i:02}.json")
+            standard = read(DATA / "final_readings" / "records" / f"willow-{i:02}.json")
+            self.assertEqual([r[k] for k in ("calibration", "basis", "rounds", "n")],
+                             [standard[k] for k in ("calibration", "basis", "rounds", "n")])
+            self.assertLess(abs(r["clean"] - r["archive"]), 50)
+            self.assertLess(r["clean"], standard["clean"])
 
 
 class RawRate(unittest.TestCase):

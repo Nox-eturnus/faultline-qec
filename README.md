@@ -93,6 +93,7 @@ records that already exist.
 | `python -m faultline.experiments.readout_line surface` and `willow` | cost of a flip when the logical value is read along any line | reads `site_cost`, `boundary_geometry` |
 | `python -m faultline.experiments.final_readings surface` and `willow` | cost of a flipped event when the decoder also uses the final data readings | reads `site_cost`, `boundary_geometry` |
 | `python -m faultline.experiments.data_readings surface` and `willow` | cost of a flipped final data reading, before or after the last events are formed | reads `site_cost`, `boundary_geometry` |
+| `python -m faultline.experiments.correlated_matching willow` | the flips of `geometry`, `readout_line` and `final_readings` on Willow records, decoded with correlated matching | reads `boundary_geometry` |
 | `python -m faultline.experiments.raw_rate run` | rate of random raw-reading flips that a memory tolerates | reads `readout_line` |
 | `python -m faultline.experiments.union_find_memory run` | clean failure rate of the bit-level union-find decoder | |
 | `python -m faultline.experiments.stopped_runs checked` and `codes` | register flips split into runs that stop and runs that finish | reads `protection`, `cross_code` |
