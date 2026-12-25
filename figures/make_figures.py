@@ -132,6 +132,13 @@ def fig2():
         ys = [kap[("X", d, 1, 2000, cond)] for d in ds]
         ax.plot(ds, ys, "-o", color=col, ms=3.5, lw=1.6, label=name)
     g = [(d + 1) / (4 * d) for d in ds]
+    mid_line = [r for r in rd("readout_line/surface.csv") if (r["basis"], r["physical_ppm"], r["site"], r["name"])
+                == ("X", "2000", "S2", "middle")]
+    assert [int(r["distance"]) for r in mid_line] == ds
+    ys = [float(r["excess"]) for r in mid_line]
+    ax.errorbar(ds, ys, yerr=[[y - float(r["lo"]) for y, r in zip(ys, mid_line)],
+                              [float(r["hi"]) - y for y, r in zip(ys, mid_line)]], fmt="--o", color=ORANGE, mfc="white",
+                ms=3.5, lw=1.2, elinewidth=0.8, label="Detection event, middle line")
     ax.plot(ds, g, ":", color=INK2, lw=1.2, label="Geometry, (R + 1)/(4R)")
     ax.set_xlabel("Code distance d (rounds R = d)")
     ax.set_ylabel("Extra failures per injected flip")
@@ -156,7 +163,7 @@ def fig2():
     ax.set_xlabel("Classical term \u03baN\u03b5 per shot")
     ax.set_ylabel("Observed / predicted risk")
     ax.set_ylim(0.8, 1.2)
-    ax.text(2.2e-5, 1.16, "\u00b115% tolerance", fontsize=7.6, color=INK2)
+    ax.text(3.4e-5, 1.16, "\u00b115% tolerance", fontsize=7.6, color=INK2)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, fontsize=7.4, markerscale=2)
     label(ax, "b")
     fig.tight_layout(w_pad=2.0)
@@ -177,7 +184,8 @@ def fig3():
     meas = [mid(r, "s2_lo", "s2_hi") for r in sim]
     geo = [float(r["geometry"]) for r in sim]
     ref = [mid(r, "refined_lo", "refined_hi") for r in sim]
-    ax.plot([0.15, 0.36], [0.15, 0.36], color=INK2, lw=0.8)
+    ends = [0.235, 0.297]
+    ax.plot(ends, ends, color=INK2, lw=0.8)
     ax.scatter(geo, meas, s=14, color=ORANGE, label="Geometry g", zorder=3)
     ax.scatter(ref, meas, s=14, color=BLUE, label="Corrected g(1 \u2212 2p)", zorder=3)
     ax.set_xlabel("Predicted signed excess")
@@ -197,18 +205,24 @@ def fig3():
     rs = [r for r in wil if r["calibration"] == "traditional_calibration" and r["basis"] == "X"]
     rs.sort(key=lambda r: int(r["rounds"]))
     ax.plot([int(r["rounds"]) for r in rs], [100 * float(r["geometry"]) for r in rs], "--", color=INK2, lw=1.1)
-    ax.text(62, 26.3, "geometry only", fontsize=7.6, color=INK2)
-    ax.text(21, 7.3, "solid: measured, dotted: corrected", fontsize=7.6, color=INK2)
+    ax.text(62, 23.4, "geometry only", fontsize=7.6, color=INK2)
+    ax.text(21, 28.6, "solid: measured, dotted: corrected", fontsize=7.6, color=INK2)
+    line = {(r["calibration"], r["basis"], int(r["rounds"])): 100 * float(r["middle_excess"])
+            for r in rd("readout_line/willow.csv")}
+    x = sorted({k[2] for k in line if k[2] > 10})
+    ax.fill_between(x, [min(v for k, v in line.items() if k[2] == t) for t in x],
+                    [max(v for k, v in line.items() if k[2] == t) for t in x], color=ORANGE, lw=0.8)
+    ax.text(21, 7.0, "middle line, all runs", fontsize=7.6, color=INK2)
     s1 = [100 * mid(r, "s1_lo", "s1_hi") for r in wil]
     ax.axhspan(min(s1), max(s1) + 0.05, color=BLUE, alpha=0.25, lw=0)
     ax.text(21, 1.2, "raw-reading flips, all runs", fontsize=7.6, color=INK2)
-    ax.set_ylim(0, 29)
+    ax.set_ylim(0, 34.5)
     ax.set_xlabel("Memory cycles on Willow records")
     ax.set_ylabel("Extra failures per 100 records")
     ax.set_title("One detection-event flip, d = 5", loc="left")
     for (cal, b, col), name in zip(runs, ["trad. X", "trad. Z", "RL X", "RL Z"]):
         ax.plot([], [], color=col, label=name)
-    ax.legend(loc="lower left", fontsize=7.2, ncol=4, bbox_to_anchor=(0.0, 0.08), handlelength=1.2,
+    ax.legend(loc="lower left", fontsize=7.2, ncol=4, bbox_to_anchor=(0.0, 0.885), handlelength=1.2,
               columnspacing=0.8)
     label(ax, "b")
 
@@ -224,7 +238,7 @@ def fig3():
     ax.set_yscale("log")
     ax.set_xlabel("Rounds R")
     ax.set_ylabel("Fraction of bits whose flip\nis not a raw-reading flip")
-    ax.legend(loc="center right", fontsize=7.4)
+    ax.legend(loc="upper right", fontsize=7.4, bbox_to_anchor=(1, 0.9))
     label(ax, "c")
     VALUES["fig3c_d5_R100"] = [x for x in sig if x["d"] == "5" and x["rounds"] == "100"][0]["direct_outside"]
 
@@ -237,6 +251,10 @@ def fig3():
                     color=BLUE, alpha=0.35, lw=0, label="Constructed encoding, bound")
     ax.plot(x, [100 * float(r["direct_lo"]) for r in sel], "-o", ms=3, color=ORANGE,
             label="Detection events, lower limit")
+    used = {int(r["rounds"]): 100 * float(r["excess"]) for r in rd("final_readings/willow.csv")
+            if (r["calibration"], r["basis"]) == ("traditional_calibration", "Z")}
+    ax.plot(x, [used[t] for t in x], "--s", ms=3, lw=1.2, color=GREEN, label="Events, final readings used")
+    ax.set_ylim(-3.5, 29)
     ax.axhline(0, color=INK2, lw=0.7)
     ax.set_xlabel("Memory cycles (traditional calibration, Z)")
     ax.set_ylabel("Extra failures per 100 records")
@@ -304,7 +322,7 @@ def fig4():
     ax.fill_between(k, lo, hi, color=ORANGE, alpha=0.35, lw=0, label="Measured risk ratio, simultaneous")
     lam_lo, lam_hi = 1.267, 1.951
     ax.fill_between(k, [lam_lo ** x for x in k], [lam_hi ** x for x in k], color=INK2, alpha=0.15, lw=0,
-                    label="\u039b^k prediction, admissible \u039b")
+                    label="$\u039b^k$ prediction, admissible \u039b")
     ax.set_yscale("log")
     ax.set_xlabel("Zeroed weights along one logical path, k")
     ax.set_ylabel("Risk / clean risk")
@@ -333,38 +351,32 @@ def fig4():
 # ---------------------------------------------------------------- Figure 5, protection
 def fig5():
     res = rd("protection/residuals.csv")
-    fig, axs = plt.subplots(1, 2, figsize=(W, 2.9))
+    fig, axs = plt.subplots(1, 2, figsize=(W, 3.3))
     ax = axs[0]
-    groups = [("parity", "Union-find cluster parity", RED), ("root", "Union-find root pointers", VIOLET),
-              ("boundary", "Union-find boundary flag", AQUA)]
-    for key, name, col in groups:
-        xs, ys, es = [], [], []
-        for r in res:
-            if r["decoder"] == "UF" and r["field"].startswith(key) and r["ratio_lo"]:
-                xs.append(100 * float(r["fraction"]))
-                lo, hi = float(r["ratio_lo"]), float(r["ratio_hi"])
-                ys.append(100 * (lo + hi) / 2)
-                es.append(100 * (hi - lo) / 2)
-        ax.errorbar(xs, ys, yerr=es, fmt="o", ms=3, color=col, elinewidth=0.6, label=name, alpha=0.85)
+    # over the distance; union-find flips before the first growth step, runs that did not stop
+    noise = {"1000": -0.45, "2000": 0, "5000": 0.45}
+    rows = [r for r in rd("stopped_runs/mixtures.csv") if (r["arm"], r["moment"]) == ("checked", "start")]
+    for key, name, col, dx in (("parity_share", "Union-find, cluster parity", RED, 0.08), ("share", "Union-find, all registers", VIOLET, -0.08)):
+        v = [[100 * min(max(float(r[key + c]), 0), 1) for c in ("", "_lo", "_hi")] for r in rows]
+        ax.errorbar([int(r["distance"]) + noise[r["physical_ppm"]] + dx for r in rows], [a for a, _, _ in v],
+                    yerr=[[a - b for a, b, _ in v], [c - a for a, _, c in v]], fmt="o", ms=3, color=col, elinewidth=0.7, alpha=0.85, label=name)
     m = [r for r in res if r["decoder"] == "matching" and r["fraction"]]
-    ax.scatter([100 * float(r["fraction"]) for r in m], [0] * len(m), s=14, color=BLUE, zorder=3,
-               label="Matching input and output")
+    ax.scatter([int(r["size"]) + noise[r["ppm"]] for r in m], [0] * len(m), s=14, color=BLUE, zorder=3, label="Matching, input and output")
     ax.axhline(1, color=INK2, lw=0.8, ls="--")
-    ax.axvline(5, color=INK2, lw=0.8, ls="--")
-    ax.text(5.15, -30, "5% cost budget", fontsize=7.4, color=INK2)
-    ax.text(0.2, -6.5, "1% target", fontsize=7.4, color=INK2)
-    ax.set_xlim(0, 13)
-    ax.set_xlabel("Checker cost / decoder register cost (%)")
+    ax.text(12.08, 1, "1%\ntarget", fontsize=7.4, color=INK2, va="center", linespacing=1)
+    ax.set_xticks([3, 5, 7, 9, 11])
+    ax.set_xlim(2, 12)
+    ax.set_ylim(-5, 100)
+    ax.set_xlabel("Code distance d")
     ax.set_ylabel("Excess left after checking (%)")
-    ax.legend(loc="upper left", fontsize=7.2, bbox_to_anchor=(0.0, 0.93), frameon=True, facecolor="white",
-              edgecolor="none", framealpha=1)
+    ax.legend(loc="upper center", fontsize=7.4, ncol=2, bbox_to_anchor=(0.45, -0.22), handletextpad=0.3, columnspacing=1)
     label(ax, "a")
 
     ax = axs[1]
     names = [("S2", "1"), ("burst2", "2"), ("burst3", "3"), ("burst4", "4"), ("burst5", "5"), ("burst6", "6"),
              ("burst7", "7"), ("burst8", "8")]
     xs = range(len(names))
-    un, pr = [], []
+    un, pr, spread = [], [], []
     key = lambda r: (r["arm"], r["size"], r["rounds_multiple"], r["ppm"])  # noqa: E731
     burst_keys = {key(r) for r in res if r["decoder"] == "link" and r["field"] == "burst2"}
     VALUES["fig5b_settings"] = len(burst_keys)
@@ -372,14 +384,18 @@ def fig5():
         rr = [r for r in res if r["decoder"] == "link" and r["field"] == f and key(r) in burst_keys]
         un.append(100 * sum((float(r["unchecked_lo"]) + float(r["unchecked_hi"])) / 2 for r in rr) / len(rr))
         pr.append(100 * sum((float(r["protected_lo"]) + float(r["protected_hi"])) / 2 for r in rr) / len(rr))
+        each = [50 * (float(r["unchecked_lo"]) + float(r["unchecked_hi"])) for r in rr]
+        spread.append((un[-1] - min(each), max(each) - un[-1]))
     ax.bar([x - 0.2 for x in xs], un, width=0.38, color=ORANGE, label="No check")
     ax.bar([x + 0.2 for x in xs], pr, width=0.38, color=BLUE, label="Parity bit and resend")
+    # the protected bars have the same range or are zero
+    ax.errorbar([x - 0.2 for x in xs], un, yerr=list(zip(*spread)), fmt="none", ecolor=INK, elinewidth=0.8, capsize=2)
     ax.set_xticks(list(xs))
     ax.set_xticklabels([n for _, n in names])
     ax.set_xlabel("Adjacent detection-event bits flipped")
     ax.set_ylabel("Mean extra failures per 100 shots")
-    ax.set_ylim(0, 50)
-    ax.legend(loc="upper left", fontsize=7.4, ncol=2)
+    ax.set_ylim(0, 57)
+    ax.legend(loc="upper center", fontsize=7.4, ncol=2, bbox_to_anchor=(0.5, -0.22))
     ax.grid(axis="x", visible=False)
     label(ax, "b")
     fig.tight_layout(w_pad=2.0)
@@ -387,6 +403,32 @@ def fig5():
 
 
 # ---------------------------------------------------------------- Figure 6, codes and targets
+def share(ax):
+    """Flip rates that add one tenth to the failures of the memory, against its own failure rate."""
+    rows = rd("readout_line/rate_limits.csv")
+    key = lambda r: (r["basis"], r["distance"], r["rounds"], r["physical_ppm"])  # noqa: E731
+    used = {key(r): r["allowed"] for r in rd("final_readings/surface.csv")}
+    raw = {(r["basis"], r["distance"], r["distance"], r["physical_ppm"]): r["tolerated"] for r in rd("raw_rate/tolerance.csv")}
+    for r in rows:
+        r["used"], r["raw"] = used[key(r)], raw.get(key(r), "")
+    for key, name, col, mk in (("raw", "Raw readings, measured", BLUE, "^"), ("used", "Events, final readings used", GREEN, "D"),
+                               ("middle", "Events, middle line", AQUA, "s"), ("edge", "Events, edge line", ORANGE, "o")):
+        for measured in (True, False):
+            rs = [r for r in rows if r[key] and (r["measured"] == "True") == measured]
+            ax.scatter([float(r["rate_per_round"]) for r in rs], [float(r[key]) for r in rs], s=9, marker=mk, lw=0.6, zorder=4 if key == "raw" else 2,
+                       edgecolor=col, facecolor=col if measured else "white", label=name if measured else None)
+    ax.axhline(1e-12, color=INK2, lw=0.8, ls="--")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xticks([1e-16, 1e-12, 1e-8, 1e-4])
+    ax.text(4e-7, 5e-14, "link reference", fontsize=7.2, color=INK2)
+    ax.set_xlabel("Memory failures per round")
+    ax.set_ylabel("Allowed flip rate per bit")
+    ax.legend(loc="upper center", fontsize=7.2, ncol=2, markerscale=1.6, bbox_to_anchor=(0.45, -0.2),
+              handletextpad=0.1, columnspacing=1)
+    VALUES["fig6b_points"] = [len(rows), sum(r["measured"] == "True" for r in rows), sum(bool(r["raw"]) for r in rows)]
+
+
 def fig6():
     rk = rd("cross_code/rankings.csv")
     fig, axs = plt.subplots(1, 2, figsize=(W, 3.0), gridspec_kw=dict(width_ratios=[1.15, 1]))
@@ -411,29 +453,7 @@ def fig6():
     label(ax, "a")
 
     ax = axs[1]
-    g = rd("budgets/event_bit_rate_limits.csv")
-    for b, col in (("X", ORANGE), ("Z", AQUA)):
-        for m, mk in (("1", "o"), ("3", "s")):
-            rs = [r for r in g if r["basis"] == b and r["m"] == m]
-            ax.scatter([int(r["d"]) + (0.25 if b == "Z" else -0.25) for r in rs],
-                       [float(r["eps_lo"]) for r in rs], s=8, marker=mk, color=col, lw=0, alpha=0.8,
-                       label=f"{b} memory, {'d' if m == '1' else '3d'} rounds")
-    ax.axhline(1e-12, color=INK2, lw=0.8, ls="--")
-    ax.set_yscale("log")
-    ax.set_xticks([3, 7, 11, 15, 19])
-    ax.set_xlabel("Code distance d")
-    # the same test for raw readings: one added failure per 10^12 rounds with d^2 - 1 readings per round
-    raw = [(int(r["distance"]), 1e-12 / ((int(r["distance"]) ** 2 - 1) * float(r["raw_hi"])))
-           for r in rd("site_cost/raw_and_event_bounds.csv")]
-    ax.scatter([d for d, _ in raw], [e for _, e in raw], s=8, marker="^", color=BLUE, lw=0, alpha=0.8)
-    VALUES["fig6b_raw_limits"] = [min(e for _, e in raw), max(e for _, e in raw)]
-    ax.text(3, 2.2e-9, "raw readings, all 200 settings", fontsize=7.2, color=INK2)
-    ax.text(3, 4.0e-15, "detection events", fontsize=7.2, color=INK2)
-    ax.text(12.4, 1.35e-12, "link reference", fontsize=7.2, color=INK2)
-    ax.set_ylim(1e-15, 1e-8)
-    ax.set_ylabel("Allowed flip rate per bit")
-    ax.legend(loc="upper center", fontsize=7.2, ncol=2, markerscale=1.6, bbox_to_anchor=(0.45, -0.2),
-              handletextpad=0.1, columnspacing=1)
+    share(ax)
     label(ax, "b")
     fig.tight_layout(w_pad=2.2)
     save(fig, "fig6.png")
