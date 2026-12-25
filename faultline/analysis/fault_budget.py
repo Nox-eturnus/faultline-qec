@@ -2,6 +2,8 @@
 
 final_readings/surface.csv      cost of a detection-event flip when the decoder uses the final data readings, 200 settings
 final_readings/willow.csv       the same on Willow records of 20 to 100 cycles
+data_readings/surface.csv       cost of a flip of a final data reading, before or after the last events are formed, 200 settings
+data_readings/willow.csv        the same on Willow records of 20 to 100 cycles
 raw_rate/tolerance.csv          measured rate of random raw-reading flips that adds one tenth, 54 settings
 union_find_memory/registers.csv clean failure rate of the union-find decoder and the allowed rates for its registers
 """
@@ -69,6 +71,35 @@ def willow():
         yield dict(**{k: r[k] for k in ("calibration", "basis", "rounds", "n", "clean", "harm", "repair")}, **signed(r, kl))
 
 
+WAYS = ("before", "standard", "final")
+
+
+def flipped_reading(r, bound):
+    """Counts and signed excess of the three ways to flip a final data reading (see experiments.data_readings)."""
+    row = {}
+    for way in WAYS:
+        c = dict(harm=r[way][0], repair=r[way][1], n=r["n"])
+        row |= {f"{way}_{k}": v for k, v in dict(harm=c["harm"], repair=c["repair"], **signed(c, bound)).items()}
+    return row
+
+
+def data_surface():
+    """Allowed rates count d * d readings per memory. The bounds of each way hold jointly over all settings."""
+    own = {(r["basis"], int(r["distance"]), int(r["rounds"]), int(r["physical_ppm"])): float(r["rate_per_round"])
+           for r in load("readout_line", "memory_rates.csv")}
+    for r in records("data_readings", "surface-*.json"):
+        b, d, m, ppm = r["key"]
+        row = flipped_reading(r, exact)
+        room = SHARE * own[b, d, d * m, ppm] * d * m / d ** 2
+        yield dict(basis=b, distance=d, rounds=d * m, physical_ppm=ppm, n=r["n"], clean=r["clean"], **row,
+                   **{f"{way}_allowed": room / row[f"{way}_hi"] for way in WAYS})
+
+
+def data_willow():
+    for r in records("data_readings", "willow-*.json"):
+        yield dict(**{k: r[k] for k in ("calibration", "basis", "rounds", "n", "clean")}, **flipped_reading(r, kl))
+
+
 def crossing(rates, share):
     """Rate at which the added share reaches SHARE, log-log between two rates and linear from zero below the first."""
     i = next(i for i, s in enumerate(share) if s >= SHARE)
@@ -113,6 +144,8 @@ def registers():
 def main():
     table(results("final_readings") / "surface.csv", surface())
     table(results("final_readings") / "willow.csv", willow())
+    table(results("data_readings") / "surface.csv", data_surface())
+    table(results("data_readings") / "willow.csv", data_willow())
     table(results("raw_rate") / "tolerance.csv", tolerance())
     table(results("union_find_memory") / "registers.csv", registers())
 

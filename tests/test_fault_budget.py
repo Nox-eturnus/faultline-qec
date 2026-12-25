@@ -6,7 +6,7 @@ import numpy as np
 import pymatching
 
 from faultline.experiments import final_readings as final
-from faultline.experiments import raw_rate, site_cost
+from faultline.experiments import data_readings, raw_rate, site_cost
 from faultline.io import read
 from faultline.syndrome import convert, decode, setup, toggle
 
@@ -74,6 +74,54 @@ class FinalReadings(unittest.TestCase):
         parts = [final.surface_block(i, b) for b in range(r["blocks"])]
         for k in ("n", "clean", "marked", "harm", "repair"):
             self.assertEqual(sum(p[k] for p in parts), r[k])
+
+
+class DataReadings(unittest.TestCase):
+    def test_flip_before_the_events(self):
+        """The events then agree with the readings, and both decoders give the same answer."""
+        pipe, events, data, graph = final.model("Z", 5, 1, 5000)
+        n = 2000
+        meas = pipe.circuit.compile_sampler(seed=6).sample(n, bit_packed=True)
+        toggle(meas, np.arange(n), pipe.n_syn + np.random.default_rng(7).integers(25, size=n))
+        det, obs = convert(pipe, meas)
+        extra = final.broken(det, final.parity(meas, data), events)
+        self.assertFalse(extra.any())
+        got = graph.decode_batch(final.join(det, pipe.n_syn, extra), bit_packed_shots=True)[:, 0]
+        self.assertTrue(np.array_equal(got != obs[:, 0], decode(pipe, det, obs)))
+
+    def test_every_line(self):
+        """With the final readings, a flip after the events gives the same outcome on every line."""
+        from faultline.experiments.readout_line import line_of
+        import stim
+        pipe, events, data, _ = final.model("X", 5, 1, 5000)
+        n, w = 2000, pipe.n_syn
+        meas = pipe.circuit.compile_sampler(seed=8).sample(n, bit_packed=True)
+        flipped = meas.copy()
+        toggle(flipped, np.arange(n), w + np.random.default_rng(9).integers(25, size=n))
+        spots, first = line_of(pipe.circuit)
+        axis = 0 if len({q[0] for q in first}) == 1 else 1
+        fails = []
+        for level in sorted({q[axis] for q in spots}):
+            m = stim.Circuit()
+            for op in pipe.circuit.flattened():
+                if op.name != "OBSERVABLE_INCLUDE":
+                    m.append(op)
+            m.append("OBSERVABLE_INCLUDE", [stim.target_rec(i - 25) for i, q in enumerate(spots) if q[axis] == level], 0)
+            turn = m.compile_m2d_converter()
+            det, _ = turn.convert(measurements=meas, separate_observables=True, bit_packed=True)
+            _, value = turn.convert(measurements=flipped, separate_observables=True, bit_packed=True)
+            graph = final.extended(pymatching.Matching.from_detector_error_model(m.detector_error_model(decompose_errors=True)), events, w)
+            extra = final.broken(det, final.parity(flipped, data), events)
+            fails.append(graph.decode_batch(final.join(det, w, extra), bit_packed_shots=True)[:, 0] != value[:, 0])
+        self.assertTrue(all(np.array_equal(f, fails[0]) for f in fails) and len(fails) == 5)
+
+    def test_published_blocks(self):
+        plan = site_cost.plan()
+        i = next(i for i in final.CELLS if plan[i][2:5] == [3, 1, 5000])
+        r = read(DATA / "data_readings" / "records" / f"surface-{i:03}.json")
+        parts = [data_readings.surface_block(i, b) for b in range(r["blocks"])]
+        for k in data_readings.WAYS:
+            self.assertEqual(np.sum([p[k] for p in parts], 0).tolist(), r[k])
 
 
 class RawRate(unittest.TestCase):

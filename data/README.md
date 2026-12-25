@@ -7,11 +7,11 @@ Every injected shot was decoded twice, once clean and once with the fault, so al
 `harm` counts shots that failed only with the fault, `repair` shots that failed only without it, and
 the signed excess per flip is (harm − repair)/n. Intervals are simultaneous 95% Clopper–Pearson
 bounds unless a column says otherwise. Bounds resting on fewer than 100 events carry a zero lower
-endpoint, except in `final_readings` and `stopped_runs`, whose tables keep the exact bounds.
+endpoint, except in `final_readings`, `data_readings` and `stopped_runs`, whose tables keep the exact bounds.
 
 Each folder has the same structure. `records/` holds the output of the matching runner in
 `faultline.experiments`, one entry per block of shots with its seed or checksum, and `config.json`
-the plan it followed (`readout_line` and `final_readings` follow the plans of `site_cost` and `geometry`, and the
+the plan it followed (`readout_line`, `final_readings` and `data_readings` follow the plans of `site_cost` and `geometry`, and the
 plans of `raw_rate`, `union_find_memory`, `stopped_runs` and `resent_frames` are in their runners). The tables next to it are written by `faultline.analysis` from those records,
 and `summary.json` keeps all quantities at full precision. `SHA256SUMS.txt` lists a checksum for
 every file.
@@ -48,6 +48,13 @@ whose parity around a check of the stored type equals that of all events of the 
 replays 10,000 to 200,000 shots of the 200 `site_cost` settings and all 36 Willow sets of `geometry`.
 `surface.csv` and `willow.csv` give counts and bounds, and `allowed` is the flip rate per bit that adds one tenth
 to the failure rate of the memory.
+
+## data_readings
+
+Cost of a flipped final reading of a data qubit. `before` is a flip before the last events are formed, `standard` a flip
+after that with the standard decoder, and `final` the same with the decoder of `final_readings`. Settings, shots and the
+columns `lo`, `hi` and `allowed` are those of `final_readings`, with one tenth of the failures of a memory shared by
+its *d*² readings.
 
 ## raw_rate
 
